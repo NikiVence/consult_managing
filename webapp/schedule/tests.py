@@ -175,7 +175,7 @@ class ApiTests(BookingFixture):
         cancel_booking(self.student, booking.pk)
         self.assertContains(self.client.get(f"/bookings/{booking.pk}/"), "Отменена")
         self.client.force_login(self.other)
-        self.assertEqual(self.client.get(f"/bookings/{booking.pk}/").status_code, 403)
+        self.assertEqual(self.client.get(f"/bookings/{booking.pk}/").status_code, 404)
 
     def test_student_cannot_create_slot(self):
         self.client.force_login(self.student)

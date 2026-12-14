@@ -110,7 +110,7 @@ class FormsTests(BookingFixture):
             f"/bookings/{booking.pk}/edit/",
             f"/bookings/{booking.pk}/cancel/",
         ):
-            self.assertEqual(self.client.post(path).status_code, 403)
+            self.assertEqual(self.client.post(path).status_code, 404)
         self.assertEqual(self.client.get("/bookings/99999/edit/").status_code, 404)
         self.assertEqual(self.client.post("/bookings/99999/cancel/").status_code, 404)
 

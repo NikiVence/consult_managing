@@ -18,3 +18,4 @@ Thumbs.db
 .runtime/
 webapp/staticfiles/
 *.sqlite3
+sent_emails/

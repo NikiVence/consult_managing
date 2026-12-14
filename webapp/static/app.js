@@ -13,6 +13,7 @@ async function api(path, method = "GET", data) {
 }
 async function csrf() { token = (await api("/api/csrf/")).csrfToken; }
 function account() {
+  $("profile-link").hidden = !user; $("signup-link").hidden = !!user;
   $("login-open").hidden = !!user; $("signed-in").hidden = !user;
   $("create-open").hidden = user?.role !== "teacher";
   if (user) { $("account-name").textContent = user.name; $("account-role").textContent = user.role === "teacher" ? "Преподаватель" : "Студент"; }

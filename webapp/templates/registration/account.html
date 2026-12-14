@@ -1,0 +1,16 @@
+{% extends "schedule/base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% with route=request.resolver_match.url_name %}
+{% if route == "profile" %}<p>Логин <strong>{{ user.username }}</strong> · {{ user.get_role_display }}</p>
+<p><a href="{% url 'password_change' %}">Изменить пароль</a></p>{% endif %}
+{% if form %}
+<form method="post" class="account-form">{% csrf_token %}
+{% include "schedule/fields.html" %}
+<button class="button" type="submit">{% if route == "signup" %}Зарегистрироваться{% elif route == "password_reset" %}Получить ссылку{% else %}Сохранить{% endif %}</button>
+</form>
+{% elif route == "password_reset_done" %}<p>Если адрес зарегистрирован, мы отправили на него ссылку для смены пароля.</p>
+{% elif route == "password_reset_confirm" %}<p>Ссылка недействительна. <a href="{% url 'password_reset' %}">Запросить новую</a></p>
+{% elif route == "password_change_done" %}<a href="{% url 'profile' %}">Вернуться в профиль</a>
+{% else %}<a href="{% url 'login' %}">Перейти ко входу</a>{% endif %}
+{% endwith %}{% endblock %}

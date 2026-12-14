@@ -1,5 +1,5 @@
 {% extends 'schedule/base.html' %}
-{% block title %}Запись №{{ booking.pk }} — Консультант{% endblock %}
+{% block title %}{{ title }} №{{ booking.pk }} — Консультант{% endblock %}
 {% block content %}<h1>{{ booking.consultation.topic }}</h1><p>Запись №{{ booking.pk }}</p>
 <p class="pill" id="booking-status">{{ booking.get_status_display }}</p>
 <p>Студент: {{ booking.student.display_name }}</p><p>Преподаватель: {{ booking.consultation.teacher.display_name }}</p>

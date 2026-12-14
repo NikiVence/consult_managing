@@ -15,7 +15,6 @@ from django.middleware.csrf import get_token
 from django.shortcuts import render
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
-from django.views.decorators.csrf import ensure_csrf_cookie
 
 from .models import Booking, Consultation, User
 from .services import RuleError, cancel_booking, invalidate_schedule, reserve
@@ -93,11 +92,6 @@ def throttle(request, namespace, limit=10):
         count = 1
     if count > limit:
         raise RuleError("Слишком много попыток. Подождите минуту.", 429)
-
-
-@ensure_csrf_cookie
-def home(request):
-    return render(request, "index.html")
 
 
 def docs(request):
@@ -255,19 +249,6 @@ def booking_data(booking):
             "confirmed" if booking.status == Booking.Status.ACTIVE else booking.status
         ),
     }
-
-
-@endpoint(["GET"], authenticated=True)
-def booking_detail(request, booking_id):
-    try:
-        booking = Booking.objects.select_related(
-            "student", "consultation__teacher"
-        ).get(pk=booking_id)
-    except Booking.DoesNotExist:
-        raise RuleError("Запись не найдена.", 404)
-    if request.user.pk not in (booking.student_id, booking.consultation.teacher_id):
-        raise RuleError("Нет доступа к чужой записи.", 403)
-    return render(request, "booking_detail.html", {"booking": booking})
 
 
 @endpoint(["GET", "POST"], authenticated=True)

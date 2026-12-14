@@ -1,5 +1,5 @@
 {% extends 'schedule/base.html' %}
-{% block title %}Мои записи — Консультант{% endblock %}
+{% block title %}{{ title }} — Консультант{% endblock %}
 {% block content %}
 <h1>Мои записи</h1><p>Время указано по Москве. Фильтры сохраняются при переходе между страницами.</p>
 {% if user.role == 'student' %}<p><a href="{% url 'booking_create' %}">+ Записаться на консультацию</a></p>{% endif %}

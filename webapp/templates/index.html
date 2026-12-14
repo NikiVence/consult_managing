@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Расписание учебных консультаций. Выберите преподавателя и удобное время.">
-  <title>Консультант — учебные встречи</title>
+  <title>{{ title }}</title>
   <link rel="stylesheet" href="{% static 'app.css' %}">
   <script defer src="{% static 'app.js' %}"></script>
 </head>
@@ -18,6 +18,8 @@
   </nav>
   <a class="nav-item" href="{% url 'booking_list' %}">Журнал записей</a>
   <a class="nav-item" href="{% url 'statistics' %}">Статистика</a>
+  <a id="profile-link" class="nav-item" href="{% url 'profile' %}" hidden>Мой профиль</a>
+  <a id="signup-link" class="nav-item" href="{% url 'signup' %}">Регистрация</a>
   <section class="sidebar-note"><span class="note-star">✦</span><h3>Вопросы становятся<br>понятнее на встрече.</h3><p>Выделите время на то,<br>что действительно важно.</p></section>
   <a class="api-link" href="/api/docs/">Документация API ↗</a>
   <div class="sidebar-footer"><span class="status-dot"></span> Учебный портал · 2026</div>

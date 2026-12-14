@@ -42,8 +42,14 @@ class BookingInline(admin.TabularInline):
         return False
 
 
+class StudentBookings(BookingInline):
+    fk_name = "student"
+    fields = readonly_fields = ("consultation", "duration_minutes", "status")
+
+
 @admin.register(User)
 class AccountAdmin(UserAdmin):
+    inlines = (StudentBookings,)
     fieldsets = UserAdmin.fieldsets + (("Учебная роль", {"fields": ("role",)}),)
     add_fieldsets = UserAdmin.add_fieldsets + (("Учебная роль", {"fields": ("role",)}),)
     list_display = ("username", "first_name", "last_name", "role", "is_staff")

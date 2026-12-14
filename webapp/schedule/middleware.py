@@ -23,7 +23,11 @@ class RequestLogMiddleware:
             json.dumps(
                 {
                     "method": request.method,
-                    "path": request.path,
+                    "path": (
+                        "/accounts/reset/…"
+                        if request.path.startswith("/accounts/reset/")
+                        else request.path
+                    ),
                     "status": response.status_code,
                     "ms": round((time.perf_counter() - start) * 1000, 2),
                 }

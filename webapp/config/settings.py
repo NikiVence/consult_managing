@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 ROOT = BASE_DIR.parent
 load_dotenv(ROOT / ".env", override=False)
-TESTING = "test" in sys.argv
+TESTING = "test" in sys.argv or "pytest" in sys.modules
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "test-only-key" if TESTING else "")
 if not SECRET_KEY:
     raise ImproperlyConfigured("Run python tools/prepare_web.py to create .env first.")
@@ -39,6 +39,8 @@ MIDDLEWARE = [
     "schedule.middleware.RequestLogMiddleware",
 ]
 ROOT_URLCONF = "config.urls"
+EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+EMAIL_FILE_PATH = ROOT / "sent_emails"
 LOGIN_REDIRECT_URL = "/bookings/"
 DEBUG_TOOLBAR = DEBUG and not TESTING and os.environ.get("DJANGO_DEBUG_TOOLBAR") == "1"
 if DEBUG_TOOLBAR:
